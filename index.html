@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #d6336c;
+            margin-bottom: 10px;
+        }
+
+        .heart {
+            font-size: 4rem;
+            animation: beat 1s infinite alternate;
+        }
+
+        /* A Barra de Progresso */
+        .progress-container {
+            width: 100%;
+            height: 30px;
+            background-color: #e9ecef;
+            border-radius: 15px;
+            margin: 20px 0;
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,.1);
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            
+            /* MUDANÇA AQUI: Começa com cor transparente (invisível) */
+            color: transparent;
+            
+            /* Duas animações: uma para encher a barra (6s) e outra para mostrar o texto (começa aos 6s) */
+            animation: fillUp 6s ease-out forwards, fadeInText 0.5s ease-out 6s forwards; 
+        }
+
+        /* Textos Escondidos */
+        .message {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: reveal 1s ease-out forwards;
+            animation-delay: 6.5s; /* Aparece logo depois do 96% */
+        }
+
+        .big-question {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #d6336c;
+            margin-top: 20px;
+            opacity: 0;
+            animation: reveal 1s ease-out forwards;
+            animation-delay: 9s; /* Tempo para você se preparar */
+        }
+
+        /* Animações */
+        @keyframes fillUp {
+            0% { width: 0%; }
+            100% { width: 96%; }
+        }
+
+        /* Nova animação para fazer o texto "96%" aparecer */
+        @keyframes fadeInText {
+            to { color: white; }
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.1); }
+        }
+
+        @keyframes reveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="heart">❤️</div>
+        
+        <h1>Eu te amo...</h1>
+
+        <div class="progress-container">
+            <div class="progress-bar">96%</div>
+        </div>
+
+        <div class="message">
+            <p style="font-size: 1.2rem; margin-top: 30px;">
+                Estes eram os <strong>4%</strong> que faltavam...
+            </p>
+        </div>
+
+        <div class="big-question">
+            Quer namorar comigo?
+        </div>
+    </div>
+
+</body>
+</html>
